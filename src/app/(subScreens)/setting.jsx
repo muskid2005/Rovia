@@ -2,11 +2,11 @@ import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import {
-    ActivityIndicator,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text
+  ActivityIndicator,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text
 } from 'react-native';
 import { postRequest } from '../../api/postRequests';
 import CustomModal from '../../components/customModal';
@@ -56,7 +56,7 @@ export default function SettingsScreen() {
               <Feather name="chevron-right" size={18} color="#16A34A" />
             </Pressable>
 
-            <Pressable style={styles.settingItem} >
+            <Pressable style={styles.settingItem} onPress={() => router.push("/forgotPassword")}>
               <Text style={styles.settingItemText}>Change Password</Text>
               <Feather name="chevron-right" size={18} color="#16A34A" />
             </Pressable>
@@ -74,12 +74,12 @@ export default function SettingsScreen() {
               <Feather name="chevron-right" size={18} color="#16A34A" />
             </Pressable>
 
-            <Pressable style={styles.settingItem} >
+            <Pressable style={styles.settingItem} onPress={() => router.push('/(subScreens)/languageRegion')}>
               <Text style={styles.settingItemText}>Language & Region</Text>
               <Feather name="chevron-right" size={18} color="#16A34A" />
             </Pressable>
 
-            <Pressable style={styles.settingItem}>
+            <Pressable style={styles.settingItem} onPress={() => router.push('/(subScreens)/accessibility')}>
               <Text style={styles.settingItemText}>Accessibility</Text>
               <Feather name="chevron-right" size={18} color="#16A34A" />
             </Pressable>

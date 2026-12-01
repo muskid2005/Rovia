@@ -20,6 +20,10 @@ export default function SubScreensLayout() {
       <Stack.Screen name="certification" />
       <Stack.Screen name="privacy" />
       <Stack.Screen name="notificationsSettings" />
+      <Stack.Screen name="languageRegion" />
+      <Stack.Screen name="accessibility" />
+      <Stack.Screen name="preparation" />
+      <Stack.Screen name="practiceSession" />
     </Stack>
   );
 }

@@ -146,7 +146,7 @@ export default function HomeScreen() {
               <Text style={[styles.gridText, { color: '#16A34A' }]}>Check Readiness</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity style={styles.gridItem} onPress={()=> router.push("/application")}>
+            <TouchableOpacity style={styles.gridItem} onPress={()=> router.push("/(subScreens)/preparation")}>
               <View style={[styles.gridIconCircle, { backgroundColor: '#EEF2FF' }]}>
                 <Octicons name="paste" size={20} color="#4F46E5" />
               </View>

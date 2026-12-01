@@ -47,6 +47,13 @@ export default function LoginScreen() {
         setNotReady(true)
         return
       }
+
+      if(response.data.user.emailVerified === false){
+        setError("Kindly verify your email before logging in")
+        setNotReady(false)
+        return
+      }
+
       setAccessToken(response.data.accessToken);
       setLoading(false)
       router.replace({
@@ -54,7 +61,8 @@ export default function LoginScreen() {
         params: { 
           accessToken: response.data.accessToken,
           refreshToken: response.data.refreshToken,
-          name: response.data.user.firstName
+          name: response.data.user.firstName,
+          isVerified: response.data.user.emailVerified,
         }
       })
       // console.log(response)

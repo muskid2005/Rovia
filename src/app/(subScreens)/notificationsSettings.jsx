@@ -41,6 +41,7 @@ export default function NotificationSettingsScreen() {
         try {
           const response = await getRequest('/notifications/settings');
           const data = response?.data?.preferences || response?.preferences || response?.data || response || [];
+
           if (isMounted) {
             setPreferences(Array.isArray(data) ? data : []);
           }
@@ -69,35 +70,29 @@ export default function NotificationSettingsScreen() {
   // Toggle Preference & Save via PUT /notifications/settings
   const handleToggle = async (channel, type, currentEnabled) => {
     const key = `${channel}-${type}`;
+    const nextEnabled = !currentEnabled;
     setUpdatingKey(key);
 
-    // Optimistically update UI
-    const updatedPreferences = preferences.map((item) =>
-      item.channel === channel && item.type === type
-        ? { ...item, enabled: !currentEnabled }
-        : item
+    const previousPreferences = preferences;
+    setPreferences((prev) =>
+      prev.map((item) =>
+        item.channel === channel && item.type === type
+          ? { ...item, enabled: nextEnabled }
+          : item
+      )
     );
-    setPreferences(updatedPreferences);
 
     try {
-      const payload = {
-        preferences: updatedPreferences.map((item) => ({
-          channel: item.channel,
-          type: item.type,
-          enabled: item.enabled,
-        })),
-      };
-
-      await putRequest('/notifications/settings', payload);
+      await putRequest('/notifications/settings', {
+        preferences: [{ channel, type, enabled: nextEnabled }],
+      });
     } catch (error) {
       console.error('Failed to update notification settings:', error);
-      // Revert on error
-      setPreferences(preferences);
-      const errorMessage =
-        error?.response?.data?.message ||
-        error?.message ||
-        'Could not update preference.';
-      showCustomModal('Error', errorMessage);
+      setPreferences(previousPreferences);
+      showCustomModal(
+        'Error',
+        error?.response?.data?.message || error?.message || 'Could not update preference.'
+      );
     } finally {
       setUpdatingKey(null);
     }
